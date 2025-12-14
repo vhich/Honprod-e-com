@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Honprod | Checkout</title>
+    <link rel="icon" href="assets/images/favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+
+
+    <!-- google font montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <!-- google fill icon cdn -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+
+    <!-- google outline icon cdn -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"/>
+
+    <!-- swiper.js css link -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"/>
+</head>
+<style>
+    .register-error-mssg{
+        margin-bottom: 4px;
+        color: red;
+        font-size: 0.7rem;
+    }
+
+    .checkout-code-wrapper{
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background-color: var(--cont-light-mode);
+        z-index: 9999;
+        padding: 1rem 1.6rem;
+        transition: opacity 0.5s ease;
+        display: none;
+        opacity: 0;
+    }
+    .checkout-code-text{
+        margin: 1rem 0;
+    }
+    .confirm-order-button{
+        opacity: 0.4;
+        pointer-events: none;
+    }
+    .cancel-order-button{
+        margin: 0;
+    }
+    .checkout-btns{
+        display: flex;
+        justify-content: right;
+        gap: 1rem;
+        margin: 1rem 0;
+    }
+    .notDisabled{
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .checkout-code-input{
+        border: 1px solid var(--main-dark-mode);
+        padding: 1rem 0.8rem;
+        font-size: 2.3rem;
+        margin-bottom: 0.7rem;
+        /* pointer-events: none; */
+    }
+    .checkout-code-input:focus{
+        border-color: #007bff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    }
+    .checkout-code-input::placeholder{
+        font-size: 1.8rem;
+        opacity: 0.3;
+    }
+
+    #orderProcessMssg{
+        display: none;
+        animation: orderprocessmessage 1s linear infinite;
+    }
+    @keyframes orderprocessmessage {
+        0%{
+            opacity: 0.4;
+        }
+        100%{
+            opacity: 1;
+        }
+    }
+
+    @media(max-width: 1000px){
+        .checkout-code-wrapper{
+            padding: 1rem;
+            width: 80%;
+        }
+    }
+    @media(max-width: 700px){
+        .checkout-code-wrapper{
+            padding: 1rem;
+            width: 90%;
+        }
+        .checkout-code-input{
+            font-size: 1.2rem;
+        }
+        .checkout-code-input::placeholder{
+            font-size: 1.5rem;
+        }
+    }
+</style>
+
+<body>
+
+    <!-- overlay when you open the side menu on small device -->
+    <div id="overlay" class="overlay"></div>
+
+    <!-- scroll to top btn -->
+    <button class="scroll-to-top-btn" id="scrollToTopBtn">
+        <span class="material-symbols-outlined">
+            keyboard_arrow_up
+        </span>
+    </button>
+
+    <!-- preloader -->
+    <div class="preloader">
+        <div id="loaderContainer" class="loader-container">
+          <img src="assets/images/honprod-icon.png" alt="Logo" class="logo-loader">
+        </div>
+        <div id="noConnectionWrap">
+            <div class="no-connection-text">
+                <span class="material-symbols-outlined">
+                    wifi_off
+                </span>
+                <h4>Unable to load page</h4>
+                <p>Check internet connection</p>
+            </div>
+            <button id="reloadPage" class="border-line-btn">Reload</button>
+        </div>
+
+    </div>
+
+    <div id="limitNotificationBar" class="notification-bar">
+        <div class="notification-text">
+            <span>
+                Dear customer, you've reached cart limit, please checkout or reduce the items in your cart to continue shopping. Thank you!
+              </span>
+              <span>
+                Dear customer, you've reached cart limit, please checkout or reduce the items in your cart to continue shopping. Thank you!
+              </span>
+        </div>
+        <div class="notification-text">
+            <span>
+                Dear customer, you've reached cart limit, please checkout or reduce the items in your cart to continue shopping. Thank you!
+              </span>
+              <span>
+                Dear customer, you've reached cart limit, please checkout or reduce the items in your cart to continue shopping. Thank you!
+              </span>
+        </div>
+        <div class="notification-text">
+            <span>
+                Dear customer, you've reached cart limit, please checkout or reduce the items in your cart to continue shopping. Thank you!
+              </span>
+              <span>
+                Dear customer, you've reached cart limit, please checkout or reduce the items in your cart to continue shopping. Thank you!
+              </span>
+        </div>
+    </div>
+
+    <article id="checkoutCodeWrapper" class="checkout-code-wrapper">
+        <h6>Enter your personal checkout code</h6>
+        <!-- <div class="otp-container" id="otpContainer">
+            <input type="text" maxlength="1" class="otp-input" />
+            <input type="text" maxlength="1" class="otp-input" />
+            <input type="text" maxlength="1" class="otp-input" />
+            <input type="text" maxlength="1" class="otp-input" />
+            <input type="text" maxlength="1" class="otp-input" />
+            <input type="text" maxlength="1" class="otp-input" />
+        </div> -->
+        <input type="password" id="checkoutCodeInput" class="checkout-code-input" placeholder="Enter code here" style="margin-top: 0.6rem; display: block;">
+        <small id="registerErrorMssg" class="register-error-mssg" style="display: block;"></small>
+        <p id="orderProcessMssg" class="order-process-mssg">Confirming ordered items...</p>
+        <form action="https://formspree.io/f/mqabwwen" method="POST" id="submitOrders">
+            <div class="ordered-items" id="orderedItems">
+                <label for="userAddress" style="display: none;">
+                    <textarea name="userAddress" id="userAddress" style="resize: none; width: 100%;"></textarea>
+                </label>
+                
+                <label for="userEmail" style="display: none;">
+                    <input type="email" name="userEmail" id="userEmail">
+                </label>
+
+                <label for="userPhone" style="display: none;">
+                    <input type="number" name="userPhone" id="userPhone">
+                </label>
+                
+            </div>
+            <div class="checkout-btns">
+                <button type="submit" id="confirmOrderButton" class="confirm-order-button fill-btn" disabled> Ok, place order</button>
+                <button type="button" id="cancelOrderButton" class="cancel-order-button border-line-btn">Cancel</button>
+            </div>
+        </form>
+    </article>
+    
+
+    <div id="changeCustomerInfoWrapper" class="change-customer-info-wrapper">
+        <div id="changeCustomerInfoLoader" class="change-customer-info-loader">
+            <div class="lds-ring">
+                <div></div><div></div><div></div><div></div>
+            </div>
+        </div>
+        <form action="" id="customerChangeInfoForm" class="customer-change-info-form">
+            <button id="closeCustomerInfoFormBtn" class="close-customer-info-form-btn">
+                <span class="material-symbols-outlined">
+                    close
+                </span>
+            </button>
+
+            <div class="form-group">
+                <div class="form-control">
+                    <label for="telephone">Telephone <span id="input-required">*</span>
+                        <span id="registerErrorMssg" class="register-error-mssg"></span>
+                    </label>
+                    <input type="number" id="telephone" name="telephone" required>
+                </div>
+    
+                <!-- <div class="form-control">
+                    <label for="surName">Surname <span id="input-required">*</span>
+                        <span id="registerErrorMssg" class="register-error-mssg"></span>
+                    </label>
+                    <input type="text" id="surName" name="surName" required>
+                </div> -->
+    
+                <div class="form-control">
+                    <label for="state">State <span id="input-required">*</span>
+                        <span id="registerErrorMssg" class="register-error-mssg"></span>
+                    </label>
+                    <input type="text" id="state" name="state" required>
+                </div>
+    
+                <div class="form-control">
+                    <label for="city">City <span id="input-required">*</span>
+                        <span id="registerErrorMssg" class="register-error-mssg"></span>
+                    </label>
+                    <input type="text" id="city" name="city" required>
+                </div>
+    
+                <div class="form-control">
+                    <label for="deliveryAddress">Delivery Address <span id="input-required">*</span>
+                        <span id="registerErrorMssg" class="register-error-mssg"></span>
+                    </label>
+                    <textarea type="text" id="deliveryAddressInput" name="deliveryAddress" required style="display: block;"></textarea>
+                </div>
+            </div>
+        
+            <button type="button" class="previous-button" style="display: none;">Previous</button>
+            <button type="submit" id="registerSubmitBtn" class="submit-customer-info fill-btn">Save changes</button>
+
+        </form>
+    </div>
+
+    <!-- profile pics upload -->
+    <!-- Modal container -->
+    <div id="profilePicModal" class="modal">
+        <div class="modal-content">
+        <div class="modal-header">
+            <h6 style="margin-bottom: 1.5rem;">Upload profile picture</h6>
+            <div class="img-preview" id="imgPreview" style="position: relative;">
+                <img src="" id="profilePicPreview" class="profile-pic-preview" alt="profile pic preview">
+                <!-- <div id="imgPreviewLoader" class="img-preview-loader">
+                    <div class="lds-ring" style="display: grid; place-items: center;">
+                        <div></div><div></div><div></div><div></div>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+        <div class="modal-body">
+            <label for="profilePicInput"  id="profilePicInputTrigger" class="profile-pic-input-trigger" >Choose file</label>
+            <input type="file" id="profilePicInput" name="profilePicInput" accept="image/*" style="display: none;">
+        </div>
+        <div class="modal-footer">
+            <button id="uploadProfilePicBtn" class="fill-btn">Upload</button>
+            <button id="cancelUploadBtn" class="border-line-btn">Cancel</button>
+        </div>
+        </div>
+    </div>
+
+    <!-- theme container -->
+    <div id="appThemeWrapper" class="app-theme-wrapper">
+        <div class="theme-wrap">
+            <header class="close-theme-btn-wrap">
+                <button id="closeThemeBtn" class="close-theme-btn">
+                    <span class="material-symbols-outlined">
+                        close
+                     </span>
+                </button>
+            </header>
+            
+            <!-- dark theme wrap -->
+            <div class="dark-theme-wrap">
+                <small>Dark theme</small>
+                <div class="theme-btn-wrap">
+                    <span id="mainDarkTheme" class="theme-btn"></span>
+                    <span id="secondaryDarkTheme" class="theme-btn"></span>
+                </div>
+            </div>
+
+            <!-- light theme wrap -->
+            <div class="dark-theme-wrap">
+                <small>Light theme</small>
+                <div class="theme-btn-wrap">
+                    <span id="mainLightTheme" class="theme-btn"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main id="appWrapper">
+        <!-- peview cart element -->
+        <aside id="viewCart" class="view-cart">
+            <div class="container">
+                <div class="cart-wrapper">
+                    <header class="cart-header">
+                        <button id="closeDisplayCartBtn" class="close-display-cart-btn">
+                            <span class="material-symbols-outlined">
+                                close
+                            </span>
+                        </button>
+                        <div class="total-amount-wrap">
+                            <h5>Total: <span id="cartTotalAmount" class="cart-total-amount">$0.00</span></h5>
+                        </div>
+                        <p class="order-quantity-text"><b id="cartOrderQuantity" style="color: var(--red-clr);">0</b> / 10 items in cart</p>
+
+                        <div class="header-buttons">
+                            <button id="checkout" class="checkout border-line-btn">checkout</button>
+                            <button id="goToCartBtn" class="go-to-cart-btn fill-btn">View cart</button>
+                        </div>
+                    </header>
+
+                    <div class="cart-item-content-container">
+                        <div id="cartItemContentWrapper" class="cart-item-content-wrapper">
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <div class="container">
+            <!-- navbar starts -->
+            <nav id="navBar" class="main-nav-bar">
+
+                <!-- wraps all the content in the navbar -->
+                <div class="nav-wrapper">
+                    <!-- navbar logo -->
+                    <div id="navLogo" class="nav-logo">
+                        <a href="index.html">
+                            <img src="assets/images/honprod.png" alt="">
+                        </a>
+                    </div>
+
+                    <!-- search input field -->
+                    <div class="nav-bar-search-input-wrap">
+                        <input type="search" id="navSearchInput" placeholder="What are you looking for?">
+                        <div class="search-input-icon">
+                            <span class="material-symbols-outlined">
+                                search
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- cart, register and login -->
+                    <div class="register-login-and-cart-wrap">
+
+                        <!-- this will be displayed when user is logged in -->
+
+                        <div id="userIconImage" class="user-icon-image">
+                            <img id="userProfilePic" class="user-profile-pic" src="assets/images/uploaddp.png" alt="">
+                            <div class="upload-pic-notf" id="uploadPicNoft">
+                                <div class="pointer-icon">
+                                   
+                                </div>
+                                
+                                <small>
+                                    Dear user, we recommend you to upload a good and clear profile pic for proper identification.
+                                </small>
+                            </div>
+                            <menu id="userLinks" class="user-links">
+                                <li>
+                                    <a href="#">Upload profile pic</a>
+                                </li>
+                                <!-- <li>
+                                    <a href="#">personal information</a>
+                                </li> -->
+                                <li>
+                                    <a href="#">Change Password</a>
+                                </li>
+                                <li>
+                                    <a href="#">Track orders</a>
+                                </li>
+                                <li>
+                                    <a href="#">Delete account</a>
+                                </li>
+                                <li>
+                                    <a href="#">Log out</a>
+                                </li>
+                            </menu>
+                            <div class="user-brief-info" id="userBriefInfo">
+                                <p class="user-full-name" id="userFullName" style="font-weight: bold;">Ogozie Victor 
+                                    <span class="material-symbols-outlined">
+                                        keyboard_arrow_up
+                                    </span>
+                                </p>
+                                <small style="display: block;" class="username-text" id="userNameText">vicky</small>
+                            </div>
+                            
+                        </div>
+
+                        <!-- this will be removed when user is logged in or on small device -->
+                        <div class="register-login-wrap"  id="registerLoginWrap">
+
+                            <!-- register link -->
+                            <a href="register.html" id="registerLink">Register</a>
+
+                            <!-- login link -->
+                            <a href="login.html" id="loginLink">Login</a>
+                        </div>
+
+                        <!-- cart icon -->
+                        <div id="displayCartBtn" class="cart-icon" title="Your shopping cart" style="display: none;">
+                            <span class="material-symbols-outlined">
+                                shopping_bag
+                            </span>
+
+                            <!-- cart icon number -->
+                            <div class="cart-item-length">
+                                <b id="itemLength">0</b>
+                            </div>
+                        </div>
+
+                        <!-- menu button to be displayed on small device -->
+                        <button id="toggleBtn" class="toggle-btn" style="display: none;">
+                            <span class="material-symbols-outlined">
+                                menu
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+            <aside id="sideNav" class="side-nav" style="position: fixed; left: -100%;">
+
+                <!-- close side nav button for small screen -->
+                <button id="closeSideNav" class="close-side-nav">
+                    <span class="material-symbols-outlined">
+                        close
+                     </span>
+                </button>
+
+                <!-- links for products category or department -->
+                <div class="product-category-list">
+                    <header>
+                        <b>Shop by department</b>
+                    </header>
+                    <ul class="product-category-list-wrap">
+                        <li id="beautyandFragrance" class="beauty fragrances skin-care sunglasses">Beauty & Fragrance</li>
+                        <li id="mens" class="mens-shoes mens-shirts mens-watches">Men's department</li>
+                        <li id="womens" class="womens-shoes womens-dresses womens-jewellery womens-bags womens-watches tops">Women's department</li>
+                        <li id="homeDecorationsandfurniture" class="home-decoration furniture">Home decorations</li>
+                        <li id="kitchen" class="kitchen-accessories">Kitchen accessories</li>
+                        <li id="groceries" class="groceries">Groceries</li>
+                        <li id="laptops" class="laptops tablets">Laptops & tablets</li>
+                        <li id="smartPhones" class="smartphones">Smartphones</li>
+                        <li id="mobileAccessories" class="mobile-accessories">Mobile accessories</li>
+                        <li id="sportAccessories" class="sports-accessories">Sport accessories</li>
+                    </ul>
+                </div>
+
+                <!-- other links -->
+                <div class="other-links">
+                    <header>
+                        <b>About Honprod</b>
+                    </header>
+                    <ul class="other links-wrap">
+                        <li class="other-link-lists">
+                            <a href="#">About us</a>
+                        </li>
+                        <li class="other-link-lists">
+                            <a href="#">Contact us</a>
+                        </li>
+                        <li class="other-link-lists" id="OtherLinksRegister">
+                            <a href="register.html">Register</a>
+                        </li>
+                        <li class="other-link-lists" id="OtherLinksLogin">
+                            <a href="login.html">Login</a>
+                        </li>
+                        <li class="other-link-lists">
+                            <a href="#">Terms & conditions</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- choose theme -->
+                <ul class="choose-theme-wrap">
+                    <li id="chooseThemeLink" class="choose-theme-link">
+                        Choose Theme
+                        <span class="material-symbols-outlined">
+                            chevron_right
+                         </span>
+                    </li>
+                </ul>
+            </aside>
+
+            <main class="cart-main-section">
+                <aside id="checkoutSection" class="check-out-section">
+                    <div style="display: flex; align-items: center; gap: 0.4rem;">
+                        <li>
+                            <a href="all-products.html" style="color: var(--brand-main-clr);">
+                                Continue shopping
+                            </a>
+                        </li>  
+                        <li>></li>             
+                        <li>Checkout</li>
+                    </div>
+
+                    <div class="customer-info-wrap">
+                        <header class="customer-info-wrap-header">
+                            <div class="customer-header-left">
+                                <p><b>CUSTOMER INFORMATION</b></p>
+                            </div>
+                            <div class="customer-header-right">
+                               <small id="changeInfoBtn"><b style="color: var(--brand-main-clr); pointer-events: all; cursor: pointer;">Change</b></small>
+                            </div>
+                        </header>
+
+                        <div class="customer-info-content-wrap" id="customerInfoContentWrap">
+                            <!-- <p style="margin-bottom: 0.4rem;">Victor Chibuihe</p>
+                            <small id="customerDeliveryAddressInfo" style="display: block;">10, Anuoluwapo Street, Ijoko Road | Ogun - SANGO (IJOKO) | +234 9162172148</small> -->
+                        </div>
+                    </div>
+                    <div id="deliveryDetailsWrap" class="delivery-details-wrap">
+                        <header class="customer-info-wrap-header">
+                            <p><b>DEILVERY DETAILS</b></p>
+                        </header>
+                        <div id="deliveryDetailsContent" class="delivery-content">
+                            <small id="deliveryDate" class="delivery-date" style="display: block; margin-bottom: 0.6rem;">
+                                <!-- Delivery between <b>07 May</b> and <b>09 May.</b> -->
+                            </small>
+
+                            <small style="display: block; margin-bottom: 0.7rem;"><b id="checkoutItemQuantity"></b></small>
+                            <div id="checkoutItemsWrapper" class="checkout-items-wrapper">
+                                <!-- <article class="item-to-checkout-wrap">
+                                    <div class="item-checkout-img">
+                                        <img src="assets/images/laptop-img.png" alt="">
+                                    </div>
+                                    <div class="item-checkout-content">
+                                        <p><b>Laptop</b></p>
+                                        <p>Qty: 1</p>
+                                    </div>
+                                </article> -->
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <a href="cart-page.html" style="color: var(--brand-main-clr); float: right;">Modify cart</a>
+                </aside>
+                
+                <section class="cart-content-section">
+                    <!-- ordr summary -->
+                    <section id="orderSummary" class="order-summary">
+                        <header class="order-summary-header">
+                            <b>Order summary</b>
+                        </header>
+
+                        <div class="order-summary-wrapper">
+                            <p>Item(s) total: <span id="cartsItemTotal">$0</span></p>
+                            <p>Item(s) delivery fee: <span id="cartsItemDeliveryFee">$0</span></p>
+                            <h6 class="final-item-total">
+                                Total: <span id="finalItemsTotal">$0</span>
+                            </h6>
+                            <button id="placeOrderBtn" class="place-order-btn fill-btn" aria-label="checkout">
+                                Place order
+                            </button>
+                        </div>
+                        <small style="margin-bottom: 1rem; font-size: 0.7rem;">
+                            For your security and peace of mind, payment will be collected upon delivery. This ensures transparency and allows you to inspect the product before paying, providing a safe and trustworthy transaction experience for both you and the seller.
+                        </small>
+
+                        <br>
+                        <br>
+
+                        <small style="font-size: 0.7rem;">
+                            By checking out, you agree to our <a href="#" style="color: var(--brand-main-clr);">Terms of Use</a> and acknowledge that you have read our <a href="#" style="color: var(--brand-main-clr);">Privacy Policy.</a>
+                        </small>
+                    </section>
+
+                </section>
+            </main>
+
+            <!-- clients testimonial section -->
+            <section class="margin-section client-testimonials-section" style="display: none;">
+                <header class="client-testimonal-heading">
+                    <h4>Happy clients</h4>
+                </header>
+                <div class="section-loader">
+                    <div class="lds-ring">
+                        <div></div><div></div><div></div><div></div>
+                    </div>
+                </div>
+
+                <div class="swiper mySwiper" id="clientTestimonialWrapper">
+                    <div class="swiper-wrapper" id="clientTestimoniesWrap">
+                    </div>
+                    <!-- <div class="swiper-pagination"></div> -->
+                </div>
+            </section>
+
+            <!-- FAQ section -->
+            <section id="faqSection" class="margin-section" style="display: none;">
+                <header class="client-testimonal-heading faq-heading" style="margin-bottom: 1rem;">
+                    <h4>Frequently Asked Questions</h4>
+                </header>
+                
+                <div id="faqAccordionContainer">
+                  <div id="faqAccordionItem1" class="faqAccordionItem">
+                    <button id="faqAccordionButton1" class="faqAccordionButton">What is Honprod?</button>
+                    <div id="faqAccordionContent1" class="faqAccordionContent">
+                      <p>Honprod is an e-commerce website that offers a wide range of products at affordable prices.</p>
+                    </div>
+                  </div>
+                  <div id="faqAccordionItem2" class="faqAccordionItem">
+                    <button id="faqAccordionButton2" class="faqAccordionButton">How do I place an order?</button>
+                    <div id="faqAccordionContent2" class="faqAccordionContent">
+                      <p>To place an order, simply browse our products, add the items you want to your cart, and follow the checkout process.</p>
+                    </div>
+                  </div>
+                  <div id="faqAccordionItem3" class="faqAccordionItem">
+                    <button id="faqAccordionButton3" class="faqAccordionButton">What is your return policy?</button>
+                    <div id="faqAccordionContent3" class="faqAccordionContent">
+                      <p>We offer a 30-day return policy. If you're not satisfied with your purchase, you can return it within 30 days for a full refund. Though there are exceptions to the kind of products you can return.</p>
+                      <p>See our <a href="" style="text-decoration: underline; color: var(--brand-main-clr);">Terms and conditons </a> to know more.</p>
+                    </div>
+                  </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Suscribe to newsletter section -->
+        <section class="newsletter" style="display: none;">
+            <div class="container">
+                <h4>Subscribe to Our Newsletter</h4>
+                <p>Stay up-to-date with our latest news and updates!</p>
+                <form id="newsletterForm">
+                <input type="email" placeholder="Your Email Address" id="newsletterEmail" name="email">
+                <div id="newsLetterErrorMessage" class="newsletter-error-message"></div>
+                <button type="submit" class="fill-btn">Subscribe</button>
+                </form>
+            </div>
+            
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-grid container">
+          <div class="grid-item grid-item-1">
+            <img src="assets/images/honprod.png" alt="Honprod Logo" class="footer-logo">
+            <p>Honprod is an e-commerce platform that offers a wide range of products at affordable prices. Our mission is to provide our customers with the best shopping experience possible.</p>
+          </div>
+          <div class="grid-item grid-item-2">
+            <h6>Quick Links</h6>
+            <ul class="footer-links">
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Contact Us</a></li>
+              <li><a href="#">FAQs</a></li>
+              <li><a href="#">Terms of Service</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+            </ul>
+          </div>
+          <div class="grid-item grid-item-3">
+            <h6>Latest Blogs</h6>
+            <ul class="footer-blog">
+              <li>
+                <a href="#">The Benefits of Using Essential Oils</a>
+                <small>February 10, 2023</small>
+              </li>
+              <li>
+                <a href="#">The Top 5 Skincare Products for Glowing Skin</a>
+                <small>January 20, 2023</small>
+              </li>
+              <li>
+                <a href="#">The Importance of Sustainable Fashion</a>
+                <small>December 15, 2022</small>
+              </li>
+            </ul>
+          </div>
+          <div class="grid-item grid-item-4">
+            <h6>Get in Touch</h6>
+            <address>
+              Honprod Inc.
+              123 Main St, Anytown, USA 12345
+              Phone: 555-555-5555
+              Email: <a href="mailto:info@honprod.com" id="ourEmail">info@honprod.com</a>
+            </address>
+          </div>
+        </div>
+        <div class="footer-copyright">
+          <p>&copy; 2023 Honprod. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/darkmode.js"></script>
+    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/checkout.js"></script>
+</body>
+
+<script>
+    const customerChangeInfoForm = document.getElementById('customerChangeInfoForm')
+    const changeCustomerInfoLoader = document.getElementById('changeCustomerInfoLoader')
+    const placeOrderBtn = document.getElementById('placeOrderBtn')
+
+    const checkoutCodeWrapper = document.getElementById('checkoutCodeWrapper')
+    const confirmOrderButton = document.getElementById('confirmOrderButton')
+    const cancelOrderButton = document.getElementById('cancelOrderButton')
+    const orderProcessMssg = document.getElementById('orderProcessMssg')
+    const checkoutCodeInput = document.getElementById('checkoutCodeInput')
+
+    const orderedItems = document.getElementById('orderedItems')
+    const registerErrorMssg = checkoutCodeInput.nextElementSibling
+
+    // const otpContainer = document.getElementById('otpContainer')
+    // const otpInputs = document.querySelectorAll('.otp-input');
+
+    const overlay = document.getElementById('overlay');
+    
+    const user = JSON.parse(localStorage.getItem('user'))
+    const userAccounts = JSON.parse(localStorage.getItem('accounts')) || []
+
+    // const codeLength = user.unqID.length
+
+    customerChangeInfoForm.addEventListener('submit', (e)=>{
+        e.preventDefault()
+
+        const city = document.getElementById('city')
+        const telephone = document.getElementById('telephone')
+        const state = document.getElementById('state')
+        const deliveryAddressInput = document.getElementById('deliveryAddressInput')
+
+        setTimeout(() => {
+            if (city.value.length < 3) {
+                city.previousElementSibling.lastElementChild.innerHTML = 'Provide a valid city name.'
+                return false
+            }  
+        }, 0);
+        setTimeout(() => {
+            if (state.value.length < 3) {
+                state.previousElementSibling.lastElementChild.innerHTML = 'Provide a valid state name.'
+                return false
+            }  
+        }, 1);
+        setTimeout(() => {
+            if (deliveryAddressInput.value.length < 10) {
+                deliveryAddressInput.previousElementSibling.lastElementChild.innerHTML = 'Provide a valid address name.'
+                return false
+            }  
+        }, 2);
+        setTimeout(() => {
+            if (telephone.value.length < 9 || telephone.value.length > 11) {
+                telephone.previousElementSibling.lastElementChild.innerHTML = 'Provide a valid phone number.'
+                return false
+            }  
+        }, 3);
+
+        if (telephone.value.length > 8 && telephone.value.length === 11 && deliveryAddressInput.value.length > 9 && state.value.length > 2 && city.value.length > 2) {
+            checkNetworkAccessForChangingAddressInfo(city, state, telephone, deliveryAddressInput)
+            return true
+        }
+        
+    })
+
+    async function checkNetworkAccessForChangingAddressInfo(city, state, telephone, deliveryAddressInput) {
+        changeCustomerInfoLoader.style.display = 'flex'
+        changeCustomerInfoLoader.style.position = 'fixed'
+        customerChangeInfoForm.style.pointerEvents = 'none'
+        try {
+            const response = await fetch('https://dummyjson.com/products');
+            if (response.ok === true) {
+                
+                user.phoneNumber = telephone.value
+                user.state = state.value
+                user.city = city.value
+                user.deliveryAddress = deliveryAddressInput.value
+
+                localStorage.setItem('user', JSON.stringify(user))
+
+                userAccounts.forEach((accts)=>{
+                    if (accts.unqID === user.unqID) {
+                        accts.phoneNumber = telephone.value
+                        accts.state = state.value
+                        accts.city = city.value
+                        accts.deliveryAddress = deliveryAddressInput.value
+                        
+                        localStorage.setItem('accounts', JSON.stringify(userAccounts))
+                    }
+                })
+
+                setTimeout(() => {
+                    window.location.reload()
+                }, 10);
+                
+            }
+        } catch (error) {
+            console.log(error);
+            alert('Unable to make changes!.\nCheck your internet connection andtry again.')
+            window.location.reload()
+        }
+    }
+    
+    // for (let i = 0; i < codeLength; i++) {
+    //     const input = document.createElement('input');
+    //     input.type = 'text';
+    //     input.maxLength = 1;
+    //     input.className = 'otp-input';
+    //     otpContainer.appendChild(input);
+    // }
+
+    placeOrderBtn.addEventListener('click', (e)=>{
+
+        user.cart.forEach((item)=>{
+            const itemInput = document.createElement('label');
+            itemInput.innerHTML = `<input type="text" name="item${item.id}" id="item${item.id}" value="${item.orderQuantity} Order quantity: ${item.title}">`
+            itemInput.setAttribute('for', `item${item.id}`)
+            itemInput.style.display = 'none'
+            orderedItems.prepend(itemInput)
+        })
+        const userAddress = document.getElementById('userAddress').value = `${user.deliveryAddress}, ${user.city} ${user.state}`
+        const userEmail = document.getElementById('userEmail').value = user.email
+        const userPhone = document.getElementById('userPhone').value = user.phoneNumber
+
+        const submitOrders = document.getElementById('submitOrders')
+
+        submitOrders.addEventListener('submit', (e)=>{
+            // e.preventDefault()
+            setTimeout(() => {
+                confirmOrderActions()
+            }, 10);
+            setTimeout(() => {  
+                window.location.href = 'index.html'
+            }, 2000);
+        })
+        
+        overlay.style.display = 'block'
+        
+        setTimeout(() => {
+            checkoutCodeWrapper.style.display = 'grid' 
+        }, 100);
+        setTimeout(() => {
+            checkoutCodeWrapper.style.opacity = '1' 
+            checkoutCodeInput.focus()
+        }, 500);
+
+        checkoutCodeInput.oninput=(e)=>{
+            if (user.unqID === checkoutCodeInput.value && user.unqID.length === checkoutCodeInput.value.length) {
+                registerErrorMssg.innerHTML = ''
+                confirmOrderButton.disabled = false
+                if (confirmOrderButton.disabled === false) {
+                    confirmOrderButton.classList.add('notDisabled')
+                }
+                
+            }else if(user.unqID !== checkoutCodeInput.value && user.unqID.length === checkoutCodeInput.value.length){
+                confirmOrderButton.disabled = true
+                registerErrorMssg.innerHTML = 'This is not your personal checkout code, please provide the valid code to confirm your orders.'
+                if (confirmOrderButton.disabled === true) {
+                    confirmOrderButton.classList.remove('notDisabled')
+                }
+            }
+        }
+
+        function confirmOrderActions() {
+            document.getElementById('orderProcessMssg').style.display = 'block'
+            checkoutCodeWrapper.style.pointerEvents = 'none'
+            checkNetworkAccessForConfirmingOrder(orderProcessMssg)
+        }
+        // confirmOrderButton.onclick=()=>{
+            
+        // }
+
+        document.addEventListener('keyup', (e)=>{
+            if (e.key === 'Enter' && confirmOrderButton.disabled === false) {
+                confirmOrderActions()
+            }
+        })
+        cancelOrderButton.onclick =()=>{
+            checkoutCodeWrapper.style.display = 'none'
+            overlay.style.display = 'none'
+        }
+
+        checkoutCodeInput.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && (e.key === 'v' || e.key === 'V')) {
+                console.log('Ctrl + V detected!');
+                // You can add your custom logic here, e.g., prevent default paste behavior
+                event.preventDefault(); 
+            }
+        });
+
+        // otpInputs.forEach((input, index) => {
+        //     input.addEventListener('input', (e) => {
+        //         if (e.target.value.length === 1 && index < otpInputs.length - 1) {
+        //         otpInputs[index + 1].focus();
+        //         checkoutCodeInput.value = index
+        //         }
+        //     });
+
+        //     input.addEventListener('keydown', (e) => {
+        //         if (e.key === 'Backspace' && index > 0 && e.target.value.length === 0) {
+        //         otpInputs[index - 1].focus();
+        //         }
+        //     });
+        // });
+    })
+
+    document.addEventListener('click', (e)=>{
+        if (!checkoutCodeWrapper.contains(e.target) && !placeOrderBtn.contains(e.target)) {
+            checkoutCodeWrapper.style.display = 'none'
+            overlay.style.display = 'none'  
+        }
+        
+    })
+
+    async function checkNetworkAccessForConfirmingOrder(orderProcessMssg) {
+                
+        try {
+            const response = await fetch('https://dummyjson.com/products');
+            if (response.ok === true) {
+
+                orderProcessMssg.innerHTML = ''
+                user.cart.forEach((items)=>{
+                    placedOrders.push(items)
+                })
+                user.cart = []
+                localStorage.setItem('user', JSON.stringify(user));
+                alert('Your orders are successfully confirmed, you can always check your "Track orders" page to track your package delivery, thanks!')
+                window.location.href = 'track-orders.html'
+            }
+        } catch (error) {
+            console.log(error);
+            alert('Unable to place oreder!.\nCheck your internet connection and try again.')
+            window.location.reload()
+        }
+    }
+</script>
+
+</html>

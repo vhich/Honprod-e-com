@@ -1,0 +1,310 @@
+ /*  ====================== REGISTER PAGE FORMS ======================= */
+
+
+ .register-section {
+    padding: 20px;
+    /* height: 100vh; */
+  }
+  
+  .register-grid {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 3rem;
+    height: 100%;
+  }
+  
+  .register-grid .grid-item-1 h2{
+    margin-bottom: 1.3rem;
+  }
+  
+  .register-grid .grid-item-1 {
+    background-color: var(--cont-light-mode);
+    padding: 20px 20px 0 20px;
+  }
+  
+  .grid-item-2 {
+    padding: 20px;
+  }
+  #registerForm .form-parts-header h5{
+    margin-bottom: 1rem;
+  }
+
+  /* .upload-profile-pic-wrap{
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  } */
+  /* .upload-pic-thumbnail{
+    width: 8rem;
+    height: 8rem;
+    border-radius: var(--circle-radius);
+    background-color: var(--cont-light-mode);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  } */
+  .form-part {
+    margin-bottom: 20px;
+  }
+  
+  .form-part label {
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  #deliveryAddressInput{
+    height: 6rem;
+    max-height: 8rem;
+    resize: none;
+  }
+  
+  .form-part input,
+  .form-part select {
+    width: 100%;
+    height: 40px;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: var(--border-radius);
+  }
+
+  .form-part #dateOfBirth{
+    background-color: #fdfdfd;
+    color: black;
+  }
+
+  .password-wrap{
+    position: relative;
+  }
+  #registerShowPassword{
+    position: absolute;
+    top: 50%;
+    right: 0.8rem;
+    transform: translateY(-50%);
+    font-size: 1.3rem;
+    color: var(--main-dark-mode);
+    z-index: 100;
+    cursor: pointer;
+  }
+  #registerForm .form-part label span{
+    color: red;
+  }
+  #registerForm button{
+    margin: 0;
+    display: inline;
+  }
+
+    
+  #registerForm .previous-button {
+    margin-right: 1.2rem;
+    display: none;
+  }
+  
+
+  .register-error-mssg{
+    margin-bottom: 4px;
+    color: red;
+    font-size: 0.7rem;
+  }
+
+  .isDisabled{
+    pointer-events: none;
+    opacity: 0.6;
+  }
+
+
+  /* =========== MODAL ALERT ============= */
+  .alert-modal {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    display: none;
+    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3));
+  }
+  
+  .alert-modal.show {
+    display: block;
+  }
+  
+  .alert-modal-content {
+    position: absolute;
+    top: 1.2rem;
+    right: -100%;
+    /* width: fit-content; */
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    background-color: var(--main-dark-mode);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    padding: 0 1rem;
+  }
+  .alert-modal-content-error{
+    position: absolute;
+    top: 3rem;
+    right: 1.2rem;
+    width: 20%;
+    display: none;
+    background-color: var(--light-red-clr);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    padding: 1rem 1.2rem;
+  }
+  .alert-modal.show .alert-modal-content{
+    right: 2rem;
+  }
+
+  .alert-modal-content .lds-ring{
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: 0.5rem 0;
+  }
+  .alert-modal-content .lds-ring div{
+    width: 2.2rem;
+    height: 2.2rem
+  }
+  .alert-modal-text span{
+    color: var(--main-light-mode);
+    font-size: 0.9rem;
+  }
+  /* .alert-modal-text{
+    flex-basis: 70%;
+  } */
+
+  .alert-modal-Success{
+    position: fixed;
+    bottom: -100%;
+    right: 2rem;
+    padding: 0.8rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--light-green-clr);
+    z-index: 100;
+    font-weight: 500;
+    transition: var(--transition1);
+  }
+
+  .checkout-code-wrapper{
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: var(--cont-light-mode);
+    z-index: 9999;
+    padding: 1rem 1.6rem;
+    transition: 0.4s ease;
+    display: none;
+    /* opacity: 0; */
+  }
+  .checkout-code-text{
+    margin: 1rem 0;
+  }
+  .proceed-login-button{
+    display: block;
+    margin: 1rem 0;
+  }
+  #loginButton{
+    position: relative;
+    width: 18%;
+    height: 3rem;
+  }
+  #loginButton .lds-ring {
+    display: block;
+    width: 40px;
+    height: 40px;
+    margin: 0 auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  #loginButton .lds-ring div {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    border-color: #fbfdfd transparent transparent transparent;
+  }
+
+  .error{
+    padding:'0.2rem';
+    background-color: var(--light-red-clr);
+  }
+
+  
+
+
+
+
+  /* ========= RESPONSIVENESS ========= */ 
+ 
+  @media(max-width: 1000px){
+    .register-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 1.5rem;
+      height: 100%;
+    }
+
+    .register-grid .grid-item-1 h2{
+      font-size: 1.8rem;
+    }
+
+    .alert-modal-content{
+      width: 30%;
+    }
+
+    .alert-modal-content-error{
+      top: 1.2rem;
+      width: 40%;
+    }
+    .checkout-code-wrapper{
+      padding: 1rem;
+      width: 80%;
+    }
+  }
+
+  @media(max-width: 700px){
+    .register-section {
+      padding: 0;
+      /* height: 100vh; */
+    }
+    .register-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      height: 100%;
+      padding-bottom: 2.5rem;
+    }
+    .register-grid .grid-item-1 {
+      padding: 1.5rem;
+      /* height: 100vh; */
+    }
+    .register-grid .grid-item-1 img{
+      display: none;
+    }
+
+    .grid-item-2 {
+      padding: 0;
+    }
+
+    .alert-modal-content{
+      top: 1.2rem;
+      width: fit-content;
+    }
+    .alert-modal-content-error{
+      top: 1.2rem;
+      width: fit-content;
+    }
+
+    .checkout-code-wrapper{
+      padding: 1rem;
+      width: 90%;
+    }
+
+    #loginButton{
+      position: relative;
+      width: 30%;
+    }
+  }

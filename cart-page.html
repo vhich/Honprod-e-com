@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Honprod | Your cart</title>
+    <link rel="icon" href="assets/images/favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+
+
+    <!-- google font montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <!-- google fill icon cdn -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+
+    <!-- google outline icon cdn -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"/>
+
+    <!-- swiper.js css link -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"/>
+</head>
+
+<body>
+
+    <!-- overlay when you open the side menu on small device -->
+    <div id="overlay" class="overlay"></div>
+
+    <!-- scroll to top btn -->
+    <button class="scroll-to-top-btn" id="scrollToTopBtn">
+        <span class="material-symbols-outlined">
+            keyboard_arrow_up
+        </span>
+    </button>
+
+    <!-- preloader -->
+    <div class="preloader">
+        <div id="loaderContainer" class="loader-container">
+          <img src="assets/images/honprod-icon.png" alt="Logo" class="logo-loader">
+        </div>
+        <div id="noConnectionWrap">
+            <div class="no-connection-text">
+                <span class="material-symbols-outlined">
+                    wifi_off
+                </span>
+                <h4>Unable to load page</h4>
+                <p>Check internet connection</p>
+            </div>
+            <button id="reloadPage" class="border-line-btn">Reload</button>
+        </div>
+
+    </div>
+
+    <div id="limitNotificationBar" class="notification-bar">
+        <div class="notification-text">
+            <span>
+                Dear customer, you've reached cart limit, please checkout or reduce the items in your cart to continue shopping. Thank you!
+              </span>
+              <span>
+                Dear customer, you've reached cart limit, please checkout or reduce the items in your cart to continue shopping. Thank you!
+              </span>
+        </div>
+        <div class="notification-text">
+            <span>
+                Dear customer, you've reached cart limit, please checkout or reduce the items in your cart to continue shopping. Thank you!
+              </span>
+              <span>
+                Dear customer, you've reached cart limit, please checkout or reduce the items in your cart to continue shopping. Thank you!
+              </span>
+        </div>
+        <div class="notification-text">
+            <span>
+                Dear customer, you've reached cart limit, please checkout or reduce the items in your cart to continue shopping. Thank you!
+              </span>
+              <span>
+                Dear customer, you've reached cart limit, please checkout or reduce the items in your cart to continue shopping. Thank you!
+              </span>
+        </div>
+    </div>
+
+    <!-- profile pics upload -->
+    <!-- Modal container -->
+    <div id="profilePicModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h6 style="margin-bottom: 1.5rem;">Upload profile picture</h6>
+                <div class="img-preview" id="imgPreview" style="position: relative;">
+                    <img src="" id="profilePicPreview" class="profile-pic-preview" alt="profile pic preview">
+                    <!-- <div id="imgPreviewLoader" class="img-preview-loader">
+                        <div class="lds-ring" style="display: grid; place-items: center;">
+                            <div></div><div></div><div></div><div></div>
+                        </div>
+                    </div> -->
+                </div>
+            </div>
+            <div class="modal-body">
+                <label for="profilePicInput"  id="profilePicInputTrigger" class="profile-pic-input-trigger" >Choose file</label>
+                <input type="file" id="profilePicInput" name="profilePicInput" accept="image/*" style="display: none;">
+            </div>
+            <div class="modal-footer">
+                <button id="uploadProfilePicBtn" class="fill-btn">Upload</button>
+                <button id="cancelUploadBtn" class="border-line-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- theme container -->
+    <div id="appThemeWrapper" class="app-theme-wrapper">
+        <div class="theme-wrap">
+            <header class="close-theme-btn-wrap">
+                <button id="closeThemeBtn" class="close-theme-btn">
+                    <span class="material-symbols-outlined">
+                        close
+                     </span>
+                </button>
+            </header>
+            
+            <!-- dark theme wrap -->
+            <div class="dark-theme-wrap">
+                <small>Dark theme</small>
+                <div class="theme-btn-wrap">
+                    <span id="mainDarkTheme" class="theme-btn"></span>
+                    <span id="secondaryDarkTheme" class="theme-btn"></span>
+                </div>
+            </div>
+
+            <!-- light theme wrap -->
+            <div class="dark-theme-wrap">
+                <small>Light theme</small>
+                <div class="theme-btn-wrap">
+                    <span id="mainLightTheme" class="theme-btn"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main id="appWrapper">
+        <!-- peview cart element -->
+        <aside id="viewCart" class="view-cart">
+            <div class="container">
+                <div class="cart-wrapper">
+                    <header class="cart-header">
+                        <button id="closeDisplayCartBtn" class="close-display-cart-btn">
+                            <span class="material-symbols-outlined">
+                                close
+                            </span>
+                        </button>
+                        <div class="total-amount-wrap">
+                            <h5>Total: <span id="cartTotalAmount" class="cart-total-amount">$0.00</span></h5>
+                        </div>
+                        <p class="order-quantity-text"><b id="cartOrderQuantity" style="color: var(--red-clr);">0</b> / 10 items in cart</p>
+
+                        <div class="header-buttons">
+                            <button id="checkout" class="checkout border-line-btn">checkout</button>
+                            <button id="goToCartBtn" class="go-to-cart-btn fill-btn">View cart</button>
+                        </div>
+                    </header>
+
+                    <div class="cart-item-content-container">
+                        <div id="cartItemContentWrapper" class="cart-item-content-wrapper">
+                            <!-- <article class="cart-item-content-wrap">
+                                <button id="removeItem" class="remove-item">
+                                    <span class="material-symbols-outlined">
+                                        delete
+                                    </span>
+                                    <span>
+                                        remove
+                                    </span>
+                                </button>
+                                <div id="itemImg" class="item-img">
+                                    <img src="assets/images/laptop-img.png" alt="">
+                                </div>
+                                <div class="item-detail-text">
+                                    <h6 id="cartItemTitle" class="cart-item-title">Laptop</h6>
+                                    <small id="productShippingInfo" class="product-shipping-info">
+                                        ships in one month
+                                    </small>
+                                    <p id="itemPrice" class="item-price">
+                                        <b id="itemDiscountPrice" class="item-discount-price">$10.00</b>
+                                        
+                                        <span id="itemOriginalPrice" class="item-original-price" style="text-decoration: line-through;">
+                                            $20.99
+                                        </span>
+                                    </p>
+
+                                    <div class="change-item-order-quantity-wrap">
+                                        <button id="decreaseOrder" class="decrease-order">
+                                            <span class="material-symbols-outlined">
+                                                remove
+                                            </span>
+                                        </button>
+                                        <p id="orderLenghtText">1</p>
+                                        <button id="increaseOrder" class="increase-order">
+                                            <span class="material-symbols-outlined">
+                                               add
+                                            </span>
+                                        </button>
+                                    </div>
+
+                                </div>
+                            </article> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <div class="container">
+            <!-- navbar starts -->
+            <nav id="navBar" class="main-nav-bar">
+
+                <!-- wraps all the content in the navbar -->
+                <div class="nav-wrapper">
+                    <!-- navbar logo -->
+                    <div id="navLogo" class="nav-logo">
+                        <a href="index.html">
+                            <img src="assets/images/honprod.png" alt="">
+                        </a>
+                    </div>
+
+                    <!-- search input field -->
+                    <div class="nav-bar-search-input-wrap">
+                        <input type="search" id="navSearchInput" placeholder="What are you looking for?">
+                        <div class="search-input-icon">
+                            <span class="material-symbols-outlined">
+                                search
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- cart, register and login -->
+                    <div class="register-login-and-cart-wrap">
+
+                        <!-- this will be displayed when user is logged in -->
+
+                        <div id="userIconImage" class="user-icon-image">
+                            <img id="userProfilePic" class="user-profile-pic" src="assets/images/uploaddp.png" alt="">
+                            <div class="upload-pic-notf" id="uploadPicNoft">
+                                <div class="pointer-icon">
+                                   
+                                </div>
+                                
+                                <small>
+                                    Dear user, we recommend you to upload a good and clear profile pic for proper identification.
+                                </small>
+                            </div>
+                            <menu id="userLinks" class="user-links">
+                                <li>
+                                    <a href="#">Upload profile pic</a>
+                                </li>
+                                <!-- <li>
+                                    <a href="#">personal information</a>
+                                </li> -->
+                                <li>
+                                    <a href="#">Change Password</a>
+                                </li>
+                                <li>
+                                    <a href="#">Track orders</a>
+                                </li>
+                                <li>
+                                    <a href="#">Delete account</a>
+                                </li>
+                                <li>
+                                    <a href="#">Log out</a>
+                                </li>
+                            </menu>
+                            <div class="user-brief-info" id="userBriefInfo">
+                                <p class="user-full-name" id="userFullName" style="font-weight: bold;">Ogozie Victor 
+                                    <span class="material-symbols-outlined">
+                                        keyboard_arrow_up
+                                    </span>
+                                </p>
+                                <small style="display: block;" class="username-text" id="userNameText">vicky</small>
+                            </div>
+                            
+                        </div>
+
+                        <!-- this will be removed when user is logged in or on small device -->
+                        <div class="register-login-wrap" id="registerLoginWrap">
+
+                            <!-- register link -->
+                            <a href="register.html" id="registerLink">Register</a>
+
+                            <!-- login link -->
+                            <a href="login.html" id="loginLink">Login</a>
+                        </div>
+
+                        <!-- cart icon -->
+                        <div id="displayCartBtn" class="cart-icon" title="Your shopping cart" style="display: none;">
+                            <span class="material-symbols-outlined">
+                                shopping_bag
+                            </span>
+
+                            <!-- cart icon number -->
+                            <div class="cart-item-length">
+                                <b id="itemLength">0</b>
+                            </div>
+                        </div>
+
+                        <!-- menu button to be displayed on small device -->
+                        <button id="toggleBtn" class="toggle-btn">
+                            <span class="material-symbols-outlined">
+                                menu
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+            <aside id="sideNav" class="side-nav" style="position: fixed; left: -100%;">
+
+                <!-- close side nav button for small screen -->
+                <button id="closeSideNav" class="close-side-nav">
+                    <span class="material-symbols-outlined">
+                        close
+                     </span>
+                </button>
+
+                <!-- links for products category or department -->
+                <div class="product-category-list">
+                    <header>
+                        <b>Shop by department</b>
+                    </header>
+                    <ul class="product-category-list-wrap">
+                        <li id="beautyandFragrance" class="beauty fragrances skin-care sunglasses">Beauty & Fragrance</li>
+                        <li id="mens" class="mens-shoes mens-shirts mens-watches">Men's department</li>
+                        <li id="womens" class="womens-shoes womens-dresses womens-jewellery womens-bags womens-watches tops">Women's department</li>
+                        <li id="homeDecorationsandfurniture" class="home-decoration furniture">Home decorations</li>
+                        <li id="kitchen" class="kitchen-accessories">Kitchen accessories</li>
+                        <li id="groceries" class="groceries">Groceries</li>
+                        <li id="laptops" class="laptops tablets">Laptops & tablets</li>
+                        <li id="smartPhones" class="smartphones">Smartphones</li>
+                        <li id="mobileAccessories" class="mobile-accessories">Mobile accessories</li>
+                        <li id="sportAccessories" class="sports-accessories">Sport accessories</li>
+                    </ul>
+                </div>
+
+                <!-- other links -->
+                <div class="other-links">
+                    <header>
+                        <b>About Honprod</b>
+                    </header>
+                    <ul class="other links-wrap">
+                        <li class="other-link-lists">
+                            <a href="#">About us</a>
+                        </li>
+                        <li class="other-link-lists">
+                            <a href="#">Contact us</a>
+                        </li>
+                        <li class="other-link-lists" id="OtherLinksRegister">
+                            <a href="register.html">Register</a>
+                        </li>
+                        <li class="other-link-lists" id="OtherLinksLogin">
+                            <a href="login.html">Login</a>
+                        </li>
+                        <li class="other-link-lists">
+                            <a href="#">Terms & conditions</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- choose theme -->
+                <ul class="choose-theme-wrap">
+                    <li id="chooseThemeLink" class="choose-theme-link">
+                        Choose Theme
+                        <span class="material-symbols-outlined">
+                            chevron_right
+                         </span>
+                    </li>
+                </ul>
+            </aside>
+
+            <div class="jumbotron">
+                <h5 style="margin-bottom: 1rem;">Your shopping cart</h5 style="margin-bottom: 1rem;">
+                <p style="padding: 0 1rem;">
+                    <b>Fast & Safe Package Delivery . Quality & trendy products . Full online Support</b>
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.4rem;">
+                <li>
+                    <a href="all-products.html" style="color: var(--brand-main-clr);">
+                        Continue shopping
+                    </a>
+                </li>  
+                <li>></li>             
+                <li>Cart</li>
+            </div>
+            <main class="cart-main-section">
+                <aside id="cartItemSection" class="cart-item-section">
+
+                    <header class="carts-header">
+                        <p style="font-weight: bold; color: #010928;"><span id="cartItemsLenght">0</span> / 10 items in your cart.</p>
+                    </header>
+
+                    <div id="cartItemsWrapper" class="cart-items-wrapper">
+                        <!-- <article class="cart-item-content-wrap">
+                            <div id="itemImg" class="item-img">
+                                <img src="assets/images/laptop-img.png" alt="">
+                            </div>
+                            <div class="cart-item-detail-text">
+                                <header class="cart-item-header">
+                                    <p id="cartItemTitle" class="cart-item-title">Bedside Table African Cherry</p>
+                                    <button id="cartRemoveItem" class="remove-item">
+                                        <span class="material-symbols-outlined">
+                                            delete
+                                        </span>
+                                    </button>
+                                </header>
+                                
+                                <small class="cart-item-description">The Eyeshadow Palette with Mirror offers a versatile range of eyeshadow shades for creating stunning eye looks. With a built-in mirror, it's convenient for on-the-go makeup application.</small>
+                                <br>
+                                <small style="display: block;">Weight: 10lb</small>
+                                <small id="productShippingInfo" class="product-shipping-info" style="background-color: yellow; display: inline-block; margin-top: 0.6rem;">
+                                    ships in one month
+                                </small>
+                                <div class="cart-item-bottom-flex">
+                                    <p id="cart-itemPrice" class="item-price">
+                                        <b id="itemDiscountPrice" class="item-discount-price">$10.00</b>
+                                        
+                                        <span id="cartItemOriginalPrice" class="cart-item-original-price" style="text-decoration: line-through;">
+                                            $20.99
+                                        </span>
+                                    </p>
+    
+                                    <div class="change-item-order-quantity-wrap">
+                                        <button id="decreaseOrder" class="decrease-order">
+                                            <span class="material-symbols-outlined">
+                                                remove
+                                            </span>
+                                        </button>
+                                        <p id="orderLenghtText">1</p>
+                                        <button id="increaseOrder" class="increase-order">
+                                            <span class="material-symbols-outlined">
+                                            add
+                                            </span>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </article> -->
+                    </div>
+                </aside>
+                
+                <section class="cart-content-section">
+                    <!-- ordr summary -->
+                    <section id="orderSummary" class="order-summary">
+                        <header class="order-summary-header">
+                            <b>Order summary</b>
+                        </header>
+
+                        <div class="order-summary-wrapper">
+                            <p>Item(s) total: <span id="cartsItemTotal">$0</span></p>
+                            <p>Item(s) delivery fee: <span id="cartsItemDeliveryFee">$0</span></p>
+                            <h6 class="final-item-total">
+                                Total: <span id="finalItemsTotal">$0</span>
+                            </h6>
+                            <button id="checkoutCartBtn" class="checkout-cart-btn fill-btn" aria-label="checkout" disabled>
+                                Checkout (<span id="cartItemsNumber">5</span>)
+                            </button>
+                        </div>
+                        <small style="margin-bottom: 1rem; font-size: 0.7rem;">
+                            For your security and peace of mind, payment will be collected upon delivery. This ensures transparency and allows you to inspect the product before paying, providing a safe and trustworthy transaction experience for both you and the seller.
+                        </small>
+
+                        <br>
+                        <br>
+
+                        <small style="font-size: 0.7rem;">
+                            By checking out, you agree to our <a href="#" style="color: var(--brand-main-clr);">Terms of Use</a> and acknowledge that you have read our <a href="#" style="color: var(--brand-main-clr);">Privacy Policy.</a>
+                        </small>
+                    </section>
+
+                    
+                </section>
+            </main>
+
+            <!-- clients testimonial section -->
+            <section class="margin-section client-testimonials-section">
+                <header class="client-testimonal-heading">
+                    <h4>Happy clients</h4>
+                </header>
+                <div class="section-loader">
+                    <div class="lds-ring">
+                        <div></div><div></div><div></div><div></div>
+                    </div>
+                </div>
+
+                <div class="swiper mySwiper" id="clientTestimonialWrapper">
+                    <div class="swiper-wrapper" id="clientTestimoniesWrap">
+                        
+                        <!-- <article class="swiper-slide" id="clientTestimonyWrap">
+                            <div class="swiper-text client-review">
+                                <header class="client-name-and-verified">
+                                    <p><b>Anita Jones</b></p>
+                                    <small>
+                                        <span class="material-symbols-outlined">
+                                            verified
+                                        </span>
+                                        Verified Buyer
+                                    </small>
+                                </header>
+                                <div id="clientRating" class="product-rating client-rating">
+                                    <span class="material-symbols-outlined">
+                                        star
+                                    </span>
+                                    <span class="material-symbols-outlined">
+                                        star
+                                    </span>
+                                    <span class="material-symbols-outlined">
+                                        star
+                                    </span>
+                                    <span class="material-symbols-outlined">
+                                        star
+                                    </span>
+                                    <span class="material-symbols-outlined">
+                                        star_half
+                                    </span>
+                                </div>
+                                <p class="client-review-text">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Doloribus assumenda perferendis id quas quaerat nihil.</p>
+
+                                <div class="client-liked-item">
+                                    <div class="item-purchased-img">
+                                        <img src="assets/images/laptop-img.png" alt="">
+                                    </div>
+                                    <div class="item-info">
+                                        <small id="itemPurchasedTitle">
+                                            Item purchased: <b>Wifi Video Doorbell</b>
+                                        </small>
+                                        <p id="itemPurchasedPrice">
+                                            <b>$150.00</b>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </article> -->
+                    </div>
+                    <!-- <div class="swiper-pagination"></div> -->
+                </div>
+            </section>
+
+            <!-- FAQ section -->
+            <section id="faqSection" class="margin-section">
+                <header class="client-testimonal-heading faq-heading" style="margin-bottom: 1rem;">
+                    <h4>Frequently Asked Questions</h4>
+                </header>
+                
+                <div id="faqAccordionContainer">
+                  <div id="faqAccordionItem1" class="faqAccordionItem">
+                    <button id="faqAccordionButton1" class="faqAccordionButton">What is Honprod?</button>
+                    <div id="faqAccordionContent1" class="faqAccordionContent">
+                      <p>Honprod is an e-commerce website that offers a wide range of products at affordable prices.</p>
+                    </div>
+                  </div>
+                  <div id="faqAccordionItem2" class="faqAccordionItem">
+                    <button id="faqAccordionButton2" class="faqAccordionButton">How do I place an order?</button>
+                    <div id="faqAccordionContent2" class="faqAccordionContent">
+                      <p>To place an order, simply browse our products, add the items you want to your cart, and follow the checkout process.</p>
+                    </div>
+                  </div>
+                  <div id="faqAccordionItem3" class="faqAccordionItem">
+                    <button id="faqAccordionButton3" class="faqAccordionButton">What is your return policy?</button>
+                    <div id="faqAccordionContent3" class="faqAccordionContent">
+                      <p>We offer a 30-day return policy. If you're not satisfied with your purchase, you can return it within 30 days for a full refund. Though there are exceptions to the kind of products you can return.</p>
+                      <p>See our <a href="" style="text-decoration: underline; color: var(--brand-main-clr);">Terms and conditons </a> to know more.</p>
+                    </div>
+                  </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Suscribe to newsletter section -->
+        <section class="newsletter">
+            <div class="container">
+                <h4>Subscribe to Our Newsletter</h4>
+                <p>Stay up-to-date with our latest news and updates!</p>
+                <form id="newsletterForm">
+                <input type="email" placeholder="Your Email Address" id="newsletterEmail" name="email">
+                <div id="newsLetterErrorMessage" class="newsletter-error-message"></div>
+                <button type="submit" class="fill-btn">Subscribe</button>
+                </form>
+            </div>
+            
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-grid container">
+          <div class="grid-item grid-item-1">
+            <img src="assets/images/honprod.png" alt="Honprod Logo" class="footer-logo">
+            <p>Honprod is an e-commerce platform that offers a wide range of products at affordable prices. Our mission is to provide our customers with the best shopping experience possible.</p>
+          </div>
+          <div class="grid-item grid-item-2">
+            <h6>Quick Links</h6>
+            <ul class="footer-links">
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Contact Us</a></li>
+              <li><a href="#">FAQs</a></li>
+              <li><a href="#">Terms of Service</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+            </ul>
+          </div>
+          <div class="grid-item grid-item-3">
+            <h6>Latest Blogs</h6>
+            <ul class="footer-blog">
+              <li>
+                <a href="#">The Benefits of Using Essential Oils</a>
+                <small>February 10, 2023</small>
+              </li>
+              <li>
+                <a href="#">The Top 5 Skincare Products for Glowing Skin</a>
+                <small>January 20, 2023</small>
+              </li>
+              <li>
+                <a href="#">The Importance of Sustainable Fashion</a>
+                <small>December 15, 2022</small>
+              </li>
+            </ul>
+          </div>
+          <div class="grid-item grid-item-4">
+            <h6>Get in Touch</h6>
+            <address>
+              Honprod Inc.
+              123 Main St, Anytown, USA 12345
+              Phone: 555-555-5555
+              Email: <a href="mailto:info@honprod.com" id="ourEmail">info@honprod.com</a>
+            </address>
+          </div>
+        </div>
+        <div class="footer-copyright">
+          <p>&copy; 2023 Honprod. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+
+    
+    <!-- swiper js cdn link -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script> -->
+
+    <!-- <script defer src="js/client-slider.js"></script> -->
+    <script src="js/darkmode.js"></script>
+    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/cart-page.js"></script>
+</body>
+
+</html>

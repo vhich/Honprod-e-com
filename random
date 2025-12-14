@@ -1,0 +1,458 @@
+        // if (response.ok === true) {
+        //     removeSectionLoader()
+        // }
+
+        // setTimeout(() => {
+            
+        //     topItemArray.forEach((item)=>{
+        //         
+        //     })
+        // }, 150);
+vickyqhebr1HCD
+        const productCard = document.createElement('article')
+        productCard.className ='top-product'
+
+        let discounAmount = item.price * (item.discountPercentage / 100)
+        let orignalPrice = item.price + discounAmount
+
+        let totalPrice = orignalPrice
+
+        // get the percentage removed from each product
+        let PercentageRemoved = ((totalPrice - item.price) / totalPrice) * 100
+
+        // round to the nearest whole number
+        let totalPercentage = Math.round(PercentageRemoved)
+
+        productCard.innerHTML = `
+        <div class="product-img">
+            <img src="${item.thumbnail}" alt="product image">
+        </div>
+
+        <div class="product-info">
+            <p id="productTitle" class="product-title">${item.title}
+            </p>
+            
+            <div id="productPrices" class="product-prices">
+                <h6 id="productPrice" class="product-price">$${item.price}</h6>
+
+                <small id="originalAmount" class="original-amount">
+                $${orignalPrice.toFixed(2)}
+                </small>
+
+                <div id="productRating" class="product-rating">
+                    <span class="material-symbols-outlined">
+                        star
+                    </span>
+                    <span class="material-symbols-outlined">
+                        star
+                    </span>
+                    <span class="material-symbols-outlined">
+                        star
+                    </span>
+                    <span class="material-symbols-outlined">
+                        star
+                    </span>
+                    <span class="material-symbols-outlined">
+                        star_half
+                    </span>
+                </div>
+
+            </div>
+
+            <small class="product-shipping-info">
+                    ${item.shippingInformation}
+            </small>
+        </div>
+
+        <div id="productDiscountPercentage" class="product-discount-percentage">
+            <h6 id="discountPercentage" class="discount-percentage">
+                -${totalPercentage}%
+            </h6>
+        </div>
+        <div class="product-actions-wrapper" id="productActionsWrapper">
+            <button id="addToCartBtn" class="add-to-cart-btn product-btn-action">
+                <span class="material-symbols-outlined">
+                    shopping_bag
+                </span>
+            </button>
+            <button id="saveProductBtn" class="save-product-btn product-btn-action">
+                <span class="material-symbols-outlined">
+                    bookmark
+                </span>
+            </button>
+            <button id="viewProductBtn" class="view-product-btn product-btn-action">
+                <span class="material-symbols-outlined">
+                    visibility
+                </span>
+            </button>
+        </div>
+        `
+
+        let titleText = productCard.firstElementChild.nextElementSibling.firstElementChild.innerText
+        topProductWrapper.appendChild(productCard)
+        productCard.title = `${titleText}`
+
+
+
+
+        cartBtn.addEventListener('click', () => {
+                    const cartItemLength = document.getElementById('itemLength')
+
+                    const cartBtnDataSet = cartBtn.dataset.cartBtnId;
+                                        
+                    if(cartBtnDataSet == item.id){
+                        item.price = parseFloat(formattedDiscountedPrice)
+                        itemPrice = item.price
+                        item.added = true
+                        const existingItem = myCart.find((cart) => cart.id === item.id);
+                        cartBtn.style.display = 'none'
+                        
+                        myCart.forEach((cart)=>{
+                            if (existingItem && existingItem.id === cart.id) {
+                                cart.orderQuantity++
+                                console.log(`Your order quantity for id-${item.id} is now: ${cart.orderQuantity}`);
+
+                                currentPrice = cart.price
+
+                                existingAmount = cart.price * cart.orderQuantity;
+                                cart.price = existingAmount;
+                                totalAmount = myCart.reduce((acc, carts) => acc + carts.price, 0);
+
+                                let totalCartNumber = myCart.reduce((acc, carted) => acc + carted.orderQuantity, 0);
+                                console.log(totalCartNumber);
+                                                    
+                                cartItemLength.innerHTML = totalCartNumber;
+
+                                console.log(cartItems);
+                                return console.log(`Total Amount: ${totalAmount.toFixed(2)}`);
+
+                            }
+
+                            // if (!existingItem ) {
+
+                            //     totalAmount = existingAmount + cart.price
+                            //     totalAmount = myCart.reduce((acc, carts) => acc + carts.price, 0)
+
+                            //     return console.log(`Total Amount: ${totalAmount.toFixed(2)}`);
+                            // }
+                        })
+
+                        if (!existingItem) {
+                               
+                            item.orderQuantity = cartItems+1
+                            myCart.push(item);
+
+                            totalAmount = myCart.reduce((acc, carts) => acc + carts.price, 0);
+
+                            console.log(`Order quantity for id-${item.id}: ${item.orderQuantity} \n item Price: ${itemPrice}`)
+
+                            let totalCartNumber = myCart.reduce((acc, carted) => acc + carted.orderQuantity, 0);
+                            console.log(totalCartNumber);
+                                                    
+                            cartItemLength.innerHTML = totalCartNumber;
+                            
+                            return console.log(`Total Amount: ${totalAmount.toFixed(2)}`);
+                            
+                        }
+
+                    }
+                                        
+                });
+
+
+
+
+
+const myArrayTags = [...new Set(mySelectedProduct.flatMap(mySelectedProduct => mySelectedProduct.tags))];   
+
+        myArrayTags.forEach((tag)=>{
+            const tagButton = document.createElement('swiper-slide');
+
+            // tagButton.className = 'swiper-slide'
+            tagButton.id = ${tag}
+            tagButton.innerHTML =${tag}
+            
+            filterProductsWrap.appendChild(tagButton)
+        })
+
+    
+    const totalProducts = mySelectedProduct.length; // Total number of products
+    const totalPages = Math.ceil(totalProducts / productsPerPage); // Calculate total pages
+
+    // Create an array of page numbers
+    const pageNumbers = Array.from({ length: totalPages }, (_, index) => index + 1);
+
+    // Function to get products for a specific page
+    function getProductsForPage(products, pageNumber) {
+      const start = (pageNumber - 1) * productsPerPage;
+      const end = start + productsPerPage;
+      return products.slice(start, end);
+    }
+
+    // Example usage:
+    const products = mySelectedProduct; // Use the actual products array
+    let currentPage = 1; // Current page number
+    const currentPageProducts = getProductsForPage(products, currentPage);
+    if (productResponse.ok === true) {
+        removeSectionLoader()
+        displayProducts(currentPageProducts);
+    }
+    // Function to display the current page products
+    function displayProducts(products) {
+        allProductWrapper.innerHTML = '';
+        products.forEach((item) => {
+            const productCard = document.createElement('article')
+            productCard.className ='top-product'
+
+            const price = item.price;
+            const discountPercentage = item.discountPercentage;
+            const discountAmount = price * (discountPercentage / 100);
+            const discountedPrice = price - discountAmount;
+            
+            const formattedDiscountedPrice = `
+            $${discountedPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            const totalPercentage = Math.round(discountPercentage);
+
+            productCard.innerHTML = `
+            <div class="product-img">
+                <img src="${item.thumbnail}" alt="product image">
+            </div>
+            <div class="product-info">
+                <p id="productTitle" class="product-title">${item.title} </p>
+                <div id="productPrices" class="product-prices">
+                    <h6 id="productPrice" class="product-price">${formattedDiscountedPrice}</h6>
+                    <small id="originalAmount" class="original-amount"> 
+                    $${price.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+                    </small>
+                    <div id="productRating" class="product-rating">
+                        <span class="material-symbols-outlined"> star </span>
+                        <span class="material-symbols-outlined"> star </span>
+                        <span class="material-symbols-outlined"> star </span>
+                        <span class="material-symbols-outlined"> star </span>
+                        <span class="material-symbols-outlined"> star_half </span>
+                    </div>
+                </div>
+                <small class="product-shipping-info"> ${item.shippingInformation} </small>
+            </div>
+            <div id="productDiscountPercentage" class="product-discount-percentage">
+                <h6 id="discountPercentage" class="discount-percentage"> -${totalPercentage}% </h6>
+            </div>
+            <div class="product-actions-wrapper" id="productActionsWrapper">
+                <button id="addToCartBtn" class="add-to-cart-btn product-btn-action" title="Add to cart">
+                <span class="material-symbols-outlined"> shopping_bag </span>
+                </button>
+                <button id="saveProductBtn" class="save-product-btn product-btn-action" title="Save product">
+                <span class="material-symbols-outlined"> bookmark </span>
+                </button>
+                <button id="viewProductBtn" class="view-product-btn product-btn-action" title="Quick view">
+                <span class="material-symbols-outlined"> visibility </span>
+                </button>
+            </div>
+            `
+            let titleText = productCard.firstElementChild.nextElementSibling.firstElementChild.innerText
+            allProductWrapper.appendChild(productCard)
+            productCard.title = ${titleText}
+
+        });
+    }
+
+    
+    let maxVisiblePages = 4;
+
+    let currentPagePart = 1;
+
+    const pageButtons = [];
+
+    pageNumbers.forEach((pageNumber) => {
+        const pageButton = document.createElement('button');
+        pageButton.id = page-${pageNumber};
+        pageButton.className = 'pagination-buttons'
+        pageButton.innerHTML = `
+        <a href="#topPicksProductsSection" style="color: var(--main-light-mode);">${pageNumber}</a>`
+        pageButton.style.display = 'none';
+        pageButtons.push(pageButton);
+        paginationContainer.appendChild(pageButton);
+
+        pageButtons[0].style.backgroundColor = 'var(--brand-main-clr)'
+
+        pageButton.addEventListener('click', (e) => {
+            document.querySelectorAll('.pagination-buttons').forEach((btn)=>{
+                btn.style.backgroundColor = 'var(--main-dark-mode)'
+            })
+            setTimeout(() => {
+                displaySectionLoader() 
+            }, 100);
+            
+            // allProductWrapper.style.height = '200vh'
+            paginationContainer.style.display = 'none'
+            const currentPageProducts = getProductsForPage(products, pageNumber);
+            checkNetworkConnectionPaginationButton(currentPageProducts)
+            
+
+            if (pageButton.contains(e.target)) {
+                console.log(pageButton.id);
+                e.target.style.backgroundColor='var(--brand-main-clr)'
+            }
+            
+        });
+    });
+
+    const seeMoreButton = document.createElement('button');
+    seeMoreButton.className = 'increase-pagination-btn'
+    seeMoreButton.innerHTML = `
+        <a href="#topPicksProductsSection" style="color: var(--main-light-mode);">See more</a>`
+    paginationContainer.appendChild(seeMoreButton);
+
+    const seeLessButton = document.createElement('button');
+    seeLessButton.className = 'decrease-pagination-btn'
+    seeLessButton.innerHTML = `
+    <a href="#topPicksProductsSection" style="color: var(--main-dark-mode);">See less</a>`
+    seeLessButton.style.display = 'none';
+    paginationContainer.appendChild(seeLessButton);
+
+    seeMoreButton.addEventListener('click', () => {
+        document.querySelectorAll('.pagination-buttons').forEach((btn)=>{
+            btn.style.backgroundColor = 'var(--main-dark-mode)'
+        })
+        setTimeout(() => {
+            displaySectionLoader() 
+        }, 100);
+
+        checkNetworkConnectionForSeeMore()
+        
+        paginationContainer.style.display = 'none'
+
+        
+    });
+    
+    seeLessButton.addEventListener('click', () => {
+        document.querySelectorAll('.pagination-buttons').forEach((btn)=>{
+            btn.style.backgroundColor = 'var(--main-dark-mode)'
+        })
+        currentPagePart--;
+        updatePageButtons();
+        const currentPageProducts = getProductsForPage(products, (currentPagePart - 1) * maxVisiblePages + 1);
+        displayProducts(currentPageProducts);
+    });
+
+    function updatePageButtons() {
+        for (let i = 0; i < pageButtons.length; i++) {
+            const pageNumber = parseInt(pageButtons[i].id.replace('page-', ''));
+            if (pageNumber >= (currentPagePart - 1) * maxVisiblePages + 1 && pageNumber <= currentPagePart * maxVisiblePages) {
+            pageButtons[i].style.display = 'block';
+            if (pageNumber === (currentPagePart - 1) * maxVisiblePages + 1) {
+                pageButtons[i].style.backgroundColor = 'var(--brand-main-clr)';
+            } else {
+                pageButtons[i].style.backgroundColor = 'var(--main-dark-mode)';
+            }
+            } else {
+            pageButtons[i].style.display = 'none';
+            }
+        }
+
+        if (currentPagePart === 1) {
+            seeLessButton.style.display = 'none';
+            seeMoreButton.style.display = 'block';
+        } else if (currentPagePart === Math.ceil(pageNumbers.length / maxVisiblePages)) {
+            seeLessButton.style.display = 'block';
+            seeMoreButton.style.display = 'none';
+        } else {
+            seeLessButton.style.display = 'block';
+            seeMoreButton.style.display = 'block';
+        }
+    }
+
+    // Initialize the page buttons
+    for (let i = 0; i < maxVisiblePages; i++) {
+    pageButtons[i].style.display = 'block';
+    }
+
+    const checkNetworkConnectionForSeeMore = async () =>{
+        try {
+            const seeMoreNetworkResponse = await fetch('https://dummyjson.com/products');
+            
+            if (seeMoreNetworkResponse.ok === true) {
+                removeSectionLoader()
+                currentPagePart++;
+                updatePageButtons();
+                const currentPageProducts = getProductsForPage(products, (currentPagePart - 1) * maxVisiblePages + 1);
+                displayProducts(currentPageProducts);
+                paginationContainer.style.display = 'flex'
+            }
+    
+        } catch (error) {
+            displayNoInternetErrorError()
+        }
+    }
+    const checkNetworkConnectionPaginationButton = async (currentPageProducts) =>{
+        try {
+            const networkResponse = await fetch('https://dummyjson.com/products');
+            // const data = await response.json();
+            if (networkResponse.ok === true) {
+                removeSectionLoader()
+                displayProducts(currentPageProducts);
+                paginationContainer.style.display = 'flex'
+            }
+            
+        } catch (error) {
+            displayNoInternetErrorError()
+        }
+    }
+
+  } catch (error) {
+    console.log(error);
+    setTimeout(() => {
+        displayNoInternetErrorError()
+    }, 3000);
+  }
+};
+
+
+                            <div id="itemImg" class="item-img">
+                                <img src="/assets/images/laptop-img.png" alt="">
+                            </div>
+                            <div class="cart-item-detail-text">
+                                <header class="cart-item-header">
+                                    <p id="cartItemTitle" class="cart-item-title">Bedside Table African Cherry</p>
+                                    <button id="cartRemoveItem" class="remove-item">
+                                        <span class="material-symbols-outlined">
+                                            delete
+                                        </span>
+                                    </button>
+                                </header>
+                                
+                                <small class="cart-item-description">The Eyeshadow Palette with Mirror offers a versatile range of eyeshadow shades for creating stunning eye looks. With a built-in mirror, it's convenient for on-the-go makeup application.</small>
+                                <br>
+                                <small style="display: block;">Weight: 10lb</small>
+                                <small id="productShippingInfo" class="product-shipping-info" style="background-color: yellow; display: inline-block; margin-top: 0.6rem;">
+                                    ships in one month
+                                </small>
+                                <div class="cart-item-bottom-flex">
+                                    <p id="cart-itemPrice" class="item-price">
+                                        <b id="itemDiscountPrice" class="item-discount-price">$10.00</b>
+                                        
+                                        <span id="cartItemOriginalPrice" class="cart-item-original-price" style="text-decoration: line-through;">
+                                            $20.99
+                                        </span>
+                                    </p>
+                                    
+                                    vickys3b6k2HCD
+
+                                    Vhictor_19
+    
+                                    <div class="change-item-order-quantity-wrap">
+                                        <button id="decreaseOrder" class="decrease-order">
+                                            <span class="material-symbols-outlined">
+                                                remove
+                                            </span>
+                                        </button>
+                                        <p id="orderLenghtText">1</p>
+                                        <button id="increaseOrder" class="increase-order">
+                                            <span class="material-symbols-outlined">
+                                            add
+                                            </span>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                            </div>
